@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 2,
+  "id": "market-desk",
+  "name": "Stock market",
+  "version": "0.6.4",
+  "license": "MIT",
+  "description": "A 股、港股和美股自选，常规交易快照与历史日线。",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "market-desk",
+        "title": "Stock market",
+        "icon": {
+          "path": "M3 4h18v16H3z M7 15v-3h4V8h6 M15 6l2 2-2 2"
+        },
+        "entry": "src/index.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock market</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./panel.mjs"></script>
+</head>
+<body>
+  <main class="desk" aria-labelledby="desk-title">
+    <header class="masthead">
+      <div class="identity">
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M3 4h18v16H3z M7 15v-3h4V8h6 M15 6l2 2-2 2"/></svg>
+        <div><h1 id="desk-title" lang="en">Stock market</h1><p>美股、A 股、港股自选</p></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" id="refresh" type="button" title="刷新行情" aria-label="刷新行情" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M19.5 11a7.5 7.5 0 1 0-1.1 5.7M19.5 5.5V11H14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="source">
+      <span class="source-badge" id="mode">正在载入</span>
+      <span id="source-note"></span>
+    </div>
+    <details id="credentials" class="card credentials">
+      <summary>行情授权</summary>
+      <p>免密搜索和日线可直接使用。快照或扩展数据需要你自己的供应商授权。密钥保存在 Orca 加密存储中。</p>
+      <form id="credential-form" autocomplete="off">
+        <label for="credential-provider">供应商</label>
+        <select id="credential-provider">
+          <option value="tickflow-api-key">TickFlow 快照</option>
+          <option value="alpha-vantage-key">Alpha Vantage 搜索及日线</option>
+          <option value="tushare-token">Tushare 名录及日线</option>
+        </select>
+        <label for="credential-value">自备密钥</label>
+        <input id="credential-value" type="password" maxlength="512" spellcheck="false" autocomplete="off">
+        <div class="credential-actions">
+          <button class="control" type="submit" id="credential-save">保存密钥</button>
+          <button class="control" type="button" id="credential-remove" disabled>移除密钥</button>
+        </div>
+      </form>
+      <p class="status" id="credential-status" role="status"></p>
+    </details>
+    <form id="search" role="search">
+      <label class="sr-only" for="query">搜索证券名称或代码</label>
+      <div class="query-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10.7 17a6.3 6.3 0 1 1 0-12.6 6.3 6.3 0 0 1 0 12.6z M15.4 15.4 20 20"/></svg>
+        <input id="query" type="search" maxlength="64" placeholder="证券代码、简称或全称" autocomplete="off" required disabled>
+      </div>
+      <button id="search-button" class="control" type="submit" disabled>搜索</button>
+    </form>
+    <section class="matches card" id="matches" aria-label="搜索结果" aria-busy="false" hidden>
+      <div class="section-heading"><h2>搜索结果</h2><span id="search-count" class="count search-count" hidden></span><button id="close-matches" class="icon-button" type="button" aria-label="关闭搜索结果">×</button></div>
+      <p id="search-directory" class="status" role="status" hidden></p>
+      <p id="search-status" class="status" role="status"></p>
+      <ul id="result-list"></ul>
+      <button id="search-more" class="control search-more" type="button" hidden>加载更多</button>
+    </section>
+    <p id="app-status" class="status alert" role="status" hidden></p>
+    <button id="retry" type="button" class="control" hidden>重试加载</button>
+    <div class="dashboard">
+      <section id="detail" class="card detail" aria-label="证券详情" aria-description="正在载入自选">
+        <dl class="stats">
+          <div><dt>开盘</dt><dd id="open" class="flat">—</dd></div>
+          <div><dt>最高</dt><dd id="high" class="flat">—</dd></div>
+          <div><dt>最低</dt><dd id="low" class="flat">—</dd></div>
+          <div><dt>昨收</dt><dd id="previous" class="flat">—</dd></div>
+          <div><dt>成交量</dt><dd id="volume" class="flat">—</dd></div>
+        </dl>
+        <p id="quote-status" class="status" role="status" hidden></p>
+      </section>
+      <section class="card watch" aria-label="自选证券">
+        <div class="section-heading"><h2>自选</h2><span id="watch-count" class="count"></span></div>
+        <p id="watch-empty" class="empty">正在载入自选…</p>
+        <p id="watch-sort-help" class="sr-only">按住手柄上下拖动，松手保存。键盘按空格或回车拿起，方向键或 Home、End 移动，再按空格或回车保存。按 Escape 取消。</p>
+        <p id="watch-sort-live" class="sr-only" aria-live="polite"></p>
+        <p id="watch-sort-status" class="status" role="status" hidden></p>
+        <ul id="watch-list"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
