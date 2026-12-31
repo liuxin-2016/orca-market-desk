@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "id": "market-desk",
   "name": "Stock market",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "license": "MIT",
-  "description": "在 Orca 搜索美股、A 股和港股，整理自选并查看历史日线。行情快照取决于数据源及你的授权。",
+  "description": "在 Orca 搜索美股、A 股和港股，整理自选并查看历史日线。行情快照取决于数据源及你的授权。截图展示跨市场搜索、自选涨跌幅与日线详情。",
   "engines": {
     "orca": ">=1.4.274"
   },
@@ -40,11 +40,13 @@
   "screenshots": [
     {
       "path": "assets/screenshot-search.png",
-      "alt": "跨市场搜索 ETF，同时显示港交所和美国交易所的示例结果，结果可加入右侧自选。"
+      "alt": "跨市场搜索 ETF，同时显示港交所和美国交易所的示例结果，结果可加入右侧自选。",
+      "caption": "跨市场搜索｜用名称或代码查找 A 股、港股和美股"
     },
     {
       "path": "assets/screenshot-watchlist.png",
-      "alt": "行情授权与自选面板。示例列表用红色和绿色区分正负涨跌，左侧显示选中港股的开盘、最高、最低、昨收和成交量。"
+      "alt": "行情授权与自选面板。示例列表用红色和绿色区分正负涨跌，左侧显示选中港股的开盘、最高、最低、昨收和成交量。",
+      "caption": "自选与日线详情｜查看自选涨跌幅和个股日线字段"
     }
   ]
 }

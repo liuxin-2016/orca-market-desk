@@ -4,7 +4,7 @@ Stock market 是 Orca 的证券自选面板。可搜索美股、ETF、ADR、港�
 
 ## 安装与使用
 
-- 在 Orca 插件市场搜索 **Stock market**，发布者应为 **liuxin-2016**。也可从 GitHub 的版本标签安装，例如 `orca plugin install liuxin-2016/orca-market-desk@v0.6.5`。首次安装时核对 Orca 显示的发布者、版本和权限。
+- 在 Orca 插件市场搜索 **Stock market**，发布者应为 **liuxin-2016**。也可从 GitHub 的版本标签安装，例如 `orca plugin install liuxin-2016/orca-market-desk@v0.6.6`。首次安装时核对 Orca 显示的发布者、版本和权限。
 - 在侧栏打开 **Stock market**。可输入 `msft.us`、`NASDAQ:NVDA`、`BRK-B`、`00700.HK`、`600519.SH` 或名称。精确代码优先。中文名称按简繁归一，另有人工维护的常见简称，英文覆盖因供应商而异。完整的代码通常比简称准确。
 - 自选可用拖动或键盘排序。聚焦行首手柄后，按空格或回车拿起，使用方向键、Home 或 End 移动，再按空格或回车保存。顺序及选中项随此安装保存。
 - 市场安装标识是 `liuxin-2016.market-desk`。开发加载使用 `local.market-desk`。两者的存储与密钥空间独立，第一次从市场安装时需要重新添加想要的自选，并自行配置想使用的授权。
