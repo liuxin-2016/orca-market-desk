@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "id": "market-desk",
   "name": "Stock market",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "license": "MIT",
-  "description": "A 股、港股和美股自选，常规交易快照与历史日线。",
+  "description": "在 Orca 搜索美股、A 股和港股，整理自选并查看历史日线。行情快照取决于数据源及你的授权。",
   "engines": {
     "orca": ">=1.4.274"
   },
@@ -17,7 +17,7 @@
         "id": "market-desk",
         "title": "Stock market",
         "icon": {
-          "path": "M3 4h18v16H3z M7 15v-3h4V8h6 M15 6l2 2-2 2"
+          "path": "M3.5 16.5 8.5 11.5l4 3.5 7-8 M14 7h5.5v5.5 M3.5 21h17"
         },
         "entry": "src/index.html",
         "ui": "html"
@@ -30,6 +30,21 @@
     },
     {
       "kind": "secrets:own"
+    }
+  ],
+  "icon": "assets/stock-market.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Stock market 面板。示例自选包含 A 股、美股和港股，左侧显示腾讯控股的演示日线字段，顶部标注演示数据。"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-search.png",
+      "alt": "跨市场搜索 ETF，同时显示港交所和美国交易所的示例结果，结果可加入右侧自选。"
+    },
+    {
+      "path": "assets/screenshot-watchlist.png",
+      "alt": "行情授权与自选面板。示例列表用红色和绿色区分正负涨跌，左侧显示选中港股的开盘、最高、最低、昨收和成交量。"
     }
   ]
 }

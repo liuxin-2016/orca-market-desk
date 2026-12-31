@@ -104,7 +104,7 @@ input::placeholder { color: var(--muted); }
 }
 .watch-name, .watch-price, .watch-change { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .watch-price, .watch-change { text-align: right; }
-.watch-change { font-weight: 600; }
+.watch-change { font-size: calc(1em - 1px); font-weight: 600; }
 @container (max-width: 215px) {
   .watch-row .watch-button { font-size: 11px; }
 }
